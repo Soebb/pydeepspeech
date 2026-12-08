@@ -1,8 +1,8 @@
 
-[![Actions Status](https://github.com/zackees/pydeepspeech/workflows/MacOS_Tests/badge.svg)](https://github.com/zackees/pydeepspeech/actions/workflows/push_macos.yml)
-[![Actions Status](https://github.com/zackees/pydeepspeech/workflows/Win_Tests/badge.svg)](https://github.com/zackees/pydeepspeech/actions/workflows/push_win.yml)
-[![Actions Status](https://github.com/zackees/pydeepspeech/workflows/Ubuntu_Tests/badge.svg)](https://github.com/zackees/pydeepspeech/actions/workflows/push_ubuntu.yml)
-
+[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/MacOS_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_macos.yml)
+[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/Win_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_win.yml)
+[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/Ubuntu_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_ubuntu.yml)
+ 
 
 # pydeepspeech
 
