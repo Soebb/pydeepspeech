@@ -50,9 +50,9 @@ def transcribe(aggressive, audio, model, just_as_text=False):
             sample_rate,
             audio_length,
         ) = wav_transcriber.vad_segment_generator(wave_file, aggressive)
-        output_file = wave_file.rstrip(".wav") + ".txt"
+        output_file = os.path.splitext(wave_file)[0] + ".txt"
         f = open(output_file, "w")
-        logging.debug("Saving Transcript @: %s" % wave_file.rstrip(".wav") + ".txt")
+        logging.debug("Saving Transcript @: %s", output_file)
 
         for i, segment in enumerate(segments):
             # Run deepspeech on the chunk that just completed VAD
