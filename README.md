@@ -1,71 +1,88 @@
-
-[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/MacOS_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_macos.yml)
-[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/Win_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_win.yml)
-[![Actions Status](https://github.com/soebb/pydeepspeech/workflows/Ubuntu_Tests/badge.svg)](https://github.com/soebb/pydeepspeech/actions/workflows/push_ubuntu.yml)
- 
-
 # pydeepspeech
 
-  * The simpliest way to use AI to generate transcriptions from a wav file.
-  * This project uses the Mozilla DeepSpeech engine built from the included demo:
-    * https://github.com/mozilla/DeepSpeech-examples/tree/r0.9/vad_transcriber
+A simple speech-to-text tool for long WAV recordings. It uses Mozilla DeepSpeech 0.9.3 and WebRTC VAD to split long audio into speech segments before transcription.
 
-## Why you need this
+The DeepSpeech Python wheels are provided by the [Soebb/deepspeech](https://github.com/Soebb/deepspeech) project. The package automatically selects the matching wheel for your Python version and operating system.
 
-Mozilla's deep speech can't process long voice samples. `pydeepspeech` fixes this by "chunking" the input sound into seperate wav files that are then individualy processed. Wav files are cut along periods of detected silence, controlled by the `aggressive` parameter.
+## Supported environments
 
-Besides this, `pydeepspeech` is probably better to use anyway because it's *much* simpler to install than Mozilla's Deepspeech because the required data models needed for `pydeepspeech` are automatically downloaded and installed on first use.
+| Operating system | Architecture | Python |
+|---|---|---|
+| Linux | x86_64 | 3.10–3.15 |
+| Windows | x86_64 | 3.10–3.15 |
 
+macOS, ARM, and other architectures are not currently supported because this project does not publish matching DeepSpeech wheels for them.
 
-# Quick start
+## Installation
 
-Console api:
-```
-$ pip install pydeepspeech
-$ pydeepspeech --wav_file <WAVE_FILE> --aggressive 1 --out_file <TEXT_FILE>
-```
+Use a virtual environment (recommended), then install from PyPI:
 
--or-
-
-```
-$ pip install pydeepspeech
-$ pydeepspeech --wav_file <WAVE_FILE> --out_file <TEXT_FILE> --model_dir <MY_PBMM_AND_SCORER_FILES>
+```bash
+python -m pip install --upgrade pip
+python -m pip install pydeepspeech
 ```
 
--or-
+The installer selects one of the 12 DeepSpeech wheels from the [v0.9.3 GitHub Release](https://github.com/Soebb/deepspeech/releases/tag/v0.9.3), based on the active Python version and platform.
 
-```
-$ pip install pydeepspeech
-$ pydeepspeech_installmodels --pbmm <PBMM_FILE_OR_URL> --scorer <SCORER_FILE_OR_URL>
-$ pydeepspeech --wav_file <WAVE_FILE> --out_file <TEXT_FILE>
+## Quick start
+
+Transcribe a WAV file:
+
+```bash
+pydeepspeech --wav_file input.wav --aggressive 1 --out_file transcript.txt
 ```
 
-Or in python
+The input must be mono, 16-bit PCM WAV audio sampled at 8, 16, or 32 kHz. The VAD transcription pipeline currently requires 16 kHz audio.
+
+If `--out_file` is omitted, the transcript is written beside the input WAV file with a `.txt` extension.
+
+## Models
+
+On first use, the package downloads the standard English DeepSpeech 0.9.3 acoustic model and scorer from the original Mozilla release. These model files are separate from the Python wheels.
+
+To provide your own model files:
+
+```bash
+pydeepspeech --wav_file input.wav --out_file transcript.txt --model_dir /path/to/models
 ```
+
+The model directory must contain one `.pbmm` file and one `.scorer` file.
+
+You can also install model files manually:
+
+```bash
+pydeepspeech_installmodels --pbmm /path/to/model.pbmm --scorer /path/to/model.scorer
+```
+
+The `--pbmm` and `--scorer` arguments also accept URLs.
+
+## Python API
+
+```python
 from pydeepspeech.transcribe import transcribe
-transcribe(...)
+
+transcript = transcribe(
+    aggressive=1,
+    audio="input.wav",
+    model=None,  # Download/use the default model directory.
+    just_as_text=True,
+)
+print(transcript)
 ```
 
+## Development and tests
 
-## Optional: Create a virtual python package
-
-Download and install virtual env:
-
+```bash
+python -m pip install -e ".[test]"
+python -m pytest
 ```
-# Download
-curl -X GET https://raw.githubusercontent.com/zackees/make_venv/main/make_venv.py -o make_env.py
-python make_env.py  # Make the environment
-source activate.sh  # Enter environment
-$ pip install pydeepspeech
-```
-  
-To get back into the environment execute `source activate.sh` (if windows, you must be using git-bash)
 
+The GitHub Actions workflows smoke-test installation and imports on all supported Python versions on Linux and Windows.
 
-# Testing
+## DeepSpeech wheel builds
 
-Testing and linting is very simple. Just run `tox` ([link](https://tox.wiki/en/latest/install.html)).
-```
-$ pip install tox
-$ tox
-```
+The 12 platform-specific wheels are published separately in [Soebb/deepspeech Releases](https://github.com/Soebb/deepspeech/releases). They are not downloaded from the temporary GitHub Actions artifact storage, so their availability is not affected by artifact expiration.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
