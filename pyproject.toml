@@ -8,7 +8,7 @@ version = "0.0.4"
 description = "Mozilla's DeepSpeech transcriber in a pip installable package."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.7.0"
+requires-python = ">=3.10"
 authors = [
     { name = "Zach Vorhies", email = "dont@email.me" },
 ]
@@ -20,9 +20,20 @@ classifiers = [
 dependencies = [
     "capturing_process",
     "requests==2.31.0",
-    "deepspeech",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.10'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.11'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.12'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.13'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.14'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.15'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.10'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.11'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.12'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.13'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.14'",
+    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.15'",
     "pathlib",
-    "webrtcvad",
+    "webrtcvad-wheels",
 ]
 
 
