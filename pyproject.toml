@@ -26,7 +26,6 @@ classifiers = [
 ]
 
 dependencies = [
-    "capturing_process",
     "numpy",
     "requests>=2.31",
     "webrtcvad-wheels",
