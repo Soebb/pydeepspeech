@@ -1,11 +1,8 @@
 import os
 import shutil
 import subprocess
-import sys
 import tarfile
-import tempfile
 import unittest
-from io import StringIO
 
 import requests
 
@@ -57,10 +54,10 @@ class PyDeepSpeechTester(unittest.TestCase):
                     wav_files.append(os.path.join(root, name))
         for wav in wav_files:
             print(wav)
-            cmd = f"pydeepspeech --wav_file {wav}"
-            subprocess.check_output(cmd, shell=True)
-            self.assertTrue(os.path.exists(wav[:-4] + ".txt"))
-            os.remove(wav[:-4] + ".txt")
+            subprocess.check_output(["pydeepspeech", "--wav_file", wav])
+            transcript = os.path.splitext(wav)[0] + ".txt"
+            self.assertTrue(os.path.exists(transcript))
+            os.remove(transcript)
 
     def test_pydeepspeech_installmodels(self):
         self.assertEqual(0, os.system("pydeepspeech_installmodels --help"))
