@@ -8,7 +8,9 @@ from typing import Optional
 from pydeepspeech.paths import PATH_MODELS
 
 import requests
-requests.packages.urllib3.disable_warnings()
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 URL_PBMM = "https://github.com/mozilla/DeepSpeech/releases/download/v0.9.3/deepspeech-0.9.3-models.pbmm"
 
