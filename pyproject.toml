@@ -27,7 +27,8 @@ classifiers = [
 
 dependencies = [
     "numpy",
-    "requests>=2.31",
+    "requests>=2.34.2",
+    "urllib3>=2.7.0,<3",
     "webrtcvad-wheels",
     "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
     "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'",
