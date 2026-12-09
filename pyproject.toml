@@ -4,57 +4,61 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pydeepspeech"
-version = "0.0.4"
-description = "Mozilla's DeepSpeech transcriber in a pip installable package."
+version = "0.0.5"
+description = "Mozilla DeepSpeech long-audio transcription with automatic VAD chunking."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.16"
 authors = [
     { name = "Zach Vorhies", email = "dont@email.me" },
 ]
 classifiers = [
     "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-]
-dependencies = [
-    "capturing_process",
-    "requests==2.31.0",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.10'",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.11'",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.12'",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.13'",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.14'",
-    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-linux_x86_64.whl ; sys_platform == 'linux' and python_version == '3.15'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.10'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.11'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.12'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.13'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.14'",
-    "deepspeech @ https://github.com/soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-win_amd64.whl ; sys_platform == 'win32' and python_version == '3.15'",
-    "pathlib",
-    "webrtcvad-wheels",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
+dependencies = [
+    "capturing_process",
+    "numpy",
+    "requests>=2.31",
+    "webrtcvad-wheels",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.12'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.13'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.14'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.15'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp310-cp310-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.10'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp311-cp311-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.11'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp312-cp312-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.12'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp313-cp313-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.13'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp314-cp314-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.14'",
+    "deepspeech @ https://github.com/Soebb/deepspeech/releases/download/v0.9.3/deepspeech-0.9.3-cp315-cp315-win_amd64.whl ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.15'",
+]
 
 [tool.hatch.metadata]
 allow-direct-references = true
-
 
 [project.optional-dependencies]
 test = [
     "pytest",
 ]
 
-
 [project.scripts]
 pydeepspeech = "pydeepspeech.run:main"
 pydeepspeech_installmodels = "pydeepspeech.interactive_install_modules:main"
 
-
 [project.urls]
-Homepage = "https://github.com/zackees/pydeepspeech"
-
+Homepage = "https://github.com/Soebb/pydeepspeech"
+DeepSpeech Wheels = "https://github.com/Soebb/deepspeech/releases/tag/v0.9.3"
 
 [tool.hatch.build.targets.sdist]
 include = [
