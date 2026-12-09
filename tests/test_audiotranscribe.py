@@ -6,7 +6,10 @@ import unittest
 
 import requests
 
-from pydeepspeech.install_models import MODEL_DIR  # pylint: disable=import-error
+from pydeepspeech.install_models import (  # pylint: disable=import-error
+    MODEL_DIR,
+    install_deepspeechmodules,
+)
 
 _URL_WAV_DATA = "https://github.com/mozilla/DeepSpeech/releases/download/v0.9.3/audio-0.9.3.tar.gz"
 
@@ -43,6 +46,22 @@ def download_tar_gz(url, out_dir) -> None:
 class PyDeepSpeechTester(unittest.TestCase):
     def test_download_and_run_audio_files(self):
         print(f"MODEL_DIR: {MODEL_DIR}")
+        model_files = (
+            "deepspeech-0.9.3-models.pbmm",
+            "deepspeech-0.9.3-models.scorer",
+        )
+        if not all(
+            os.path.isfile(os.path.join(MODEL_DIR, name)) for name in model_files
+        ):
+            print("Default English models are missing; downloading both model files.")
+            install_deepspeechmodules()
+
+        for name in model_files:
+            self.assertTrue(
+                os.path.isfile(os.path.join(MODEL_DIR, name)),
+                f"Required English model file is missing: {name}",
+            )
+
         out_dir = os.path.join(MODEL_DIR, "test_audiotranscribe")
         if os.path.exists(out_dir):
             shutil.rmtree(out_dir)
