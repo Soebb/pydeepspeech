@@ -57,7 +57,7 @@ pydeepspeech_installmodels = "pydeepspeech.interactive_install_modules:main"
 
 [project.urls]
 Homepage = "https://github.com/Soebb/pydeepspeech"
-DeepSpeech Wheels = "https://github.com/Soebb/deepspeech/releases/tag/v0.9.3"
+"DeepSpeech Wheels" = "https://github.com/Soebb/deepspeech/releases/tag/v0.9.3"
 
 [tool.hatch.build.targets.sdist]
 include = [
