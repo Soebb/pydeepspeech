@@ -15,14 +15,16 @@ macOS, ARM, and other architectures are not currently supported because this pro
 
 ## Installation
 
-Use a virtual environment (recommended), then install from PyPI:
+Use a virtual environment (recommended), then install the current repository version:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install pydeepspeech
+python -m pip install "git+https://github.com/Soebb/pydeepspeech.git"
 ```
 
-The installer selects one of the 12 DeepSpeech wheels from the [v0.9.3 GitHub Release](https://github.com/Soebb/deepspeech/releases/tag/v0.9.3), based on the active Python version and platform.
+Alternatively, clone this repository and run `python -m pip install .` from its root directory.
+
+The installer selects one of the 12 DeepSpeech wheels from the [v0.9.3 GitHub Release](https://github.com/Soebb/deepspeech/releases/tag/v0.9.3), based on the active Python version and platform. The GitHub source install is recommended until this updated package version is published to PyPI.
 
 ## Quick start
 
